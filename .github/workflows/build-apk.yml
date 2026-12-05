@@ -28,8 +28,17 @@ jobs:
       - name: Create local.properties
         run: echo "sdk.dir=$ANDROID_HOME" > local.properties
 
-      - name: Remove old broken gradlew and generate new one
+      - name: Clean problematic files and generate wrapper
         run: |
+          # 删除有问题的文件和文件夹
+          rm -rf app/src/main/res/mipmap-hdpi
+          rm -rf app/src/main/res/mipmap-mdpi
+          rm -rf app/src/main/res/mipmap-xhdpi
+          rm -rf app/src/main/res/mipmap-xxhdpi
+          rm -rf app/src/main/res/mipmap-xxxhdpi
+          find . -name "README.txt" -delete
+          
+          # 重新生成正确的 Gradle Wrapper
           rm -f gradlew gradlew.bat
           rm -rf gradle/wrapper
           gradle wrapper --gradle-version 8.9
